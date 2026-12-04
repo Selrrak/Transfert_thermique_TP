@@ -1,5 +1,10 @@
+from dataclasses import dataclass
+
 import numpy as np
 import pandas as pd
+from CoolProp.CoolProp import PropsSI
+
+from units import ureg
 
 
 def get_river_temperature(dates):
@@ -26,3 +31,24 @@ def get_river_temperature(dates):
 
     # interpolation
     return np.interp(x, xp, reference_temps)
+
+
+def get_water_props(T_C, P=101325):
+    T_C = T_C * ureg.degC
+    T_K = T_C.to("kelvin")
+    Tm = T_K.magnitude
+    rho_eau = PropsSI("D", "T", Tm, "P", P, "Water")
+    cp_eau = PropsSI("C", "T", Tm, "P", P, "Water")
+    mu_eau = PropsSI("V", "T", Tm, "P", P, "Water")
+    k_eau = PropsSI("L", "T", Tm, "P", P, "Water")
+    Pr_eau = PropsSI("PRANDTL", "T", Tm, "P", P, "Water")
+
+    @dataclass(frozen=True)
+    class props:
+        rho: float = rho_eau
+        cp: float = cp_eau
+        mu: float = mu_eau
+        k: float = k_eau
+        Pr: float = Pr_eau
+
+    return props

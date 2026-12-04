@@ -34,7 +34,7 @@ class Conduite:
 class Snow:
     rho: float = 0.6  # g/cm^3
     k: float = 10 ** (2.652 * (0.6) - 1.65)  # W/(m K)
-    depth: float = 0.2  # m
+    depth: float = 0.1  # m
 
 
 @dataclass(frozen=True)
@@ -42,3 +42,5 @@ class Chauffage:
     eta_centrale_diesel: float = 0.4
     eta_chaudière: float = 0.82
     PCI: float = 10.72  # KWh/L
+    T_eau_out = 1.0  # C
+    T_m = 1.5  # C

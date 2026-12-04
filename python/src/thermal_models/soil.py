@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 
 from params import Snow, Soil
 from units import ureg
@@ -131,3 +132,19 @@ def calculate_soil_temperature(
         T_history[n + 1] = T
 
     return z, T_history
+
+
+def export_soil_profile(z, T_history, time):
+    depth_columns = {
+        f"Temperature at {depth:.2f} m (°C)": T_history[1:, i]
+        for i, depth in enumerate(z)
+    }
+
+    df_profile = pd.DataFrame(
+        {
+            "Date": time,
+            **depth_columns,
+        }
+    )
+
+    df_profile.to_csv("soil_temperature_profile.csv", index=False)

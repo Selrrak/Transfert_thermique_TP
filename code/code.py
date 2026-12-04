@@ -37,7 +37,7 @@ k_sol = 2.0  # Conductivité thermique du sol gelé [W/(m*K)]
 T_eau_out = 1.0  # Température minimale à la sortie [°C]
 T_eau_lac = 0.5  # Température MINIMALE de l'eau du lac (hiver) [°C]
 
-Tm = 1.5 + 273.15  # Température moyenne d'évaluation [K] # what is this
+Tm = 1.5 + 273.15  # Température moyenne d'évaluation [K]
 P = 101325.0  # Pression de référence [Pa]
 
 rho = PropsSI("D", "T", Tm, "P", P, "Water")

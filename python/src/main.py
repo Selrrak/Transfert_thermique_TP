@@ -11,9 +11,8 @@ def main():
     T_air = weather.get_air_temp(df)
     v = weather.get_wind_speed(df)
     T_riv = water.get_river_temperature(t)
-
-    plt.figure(figsize=(12, 6))
-    plt.plot(T_riv, label="Air temperature", alpha=0.6)
+    z, T_history = soil.calculate_soil_temperature(T_air, v)
+    soil.export_soil_profile(z, T_history, t)
 
     plt.show()
     return None
