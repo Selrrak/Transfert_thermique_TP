@@ -16,7 +16,7 @@ class Conduite:
     DR: float = 17.0  # Dimension ratio
     V_dot_jour: float = 950.0  # m3/jour
     k_pehd: float = 0.45  # w/mK
-    k_iso: float = 0.025  # w/mK
+    k_isol: float = 0.025  # w/mK
     e_isol: float = 0.05  # m
     Do_isol: float = field(init=False)  # m
     e: float = field(init=False)  # m

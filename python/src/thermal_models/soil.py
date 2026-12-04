@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -147,4 +149,6 @@ def export_soil_profile(z, T_history, time):
         }
     )
 
-    df_profile.to_csv("soil_temperature_profile.csv", index=False)
+    output_dir = Path(__file__).resolve().parents[2] / "results"
+    output_dir.mkdir(exist_ok=True)
+    df_profile.to_csv(output_dir / "soil_temperature_profile.csv", index=False)
