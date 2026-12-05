@@ -1,5 +1,7 @@
 from dataclasses import dataclass, field
 
+HOURS_PER_YEAR = 365 * 24
+
 
 @dataclass(frozen=True)
 class Soil:
