@@ -6,11 +6,11 @@ class Soil:
     k: float = 2.0  # W/(m K)
     rho: float = 1_800.0  # kg/m³
     cp: float = 1_000.0  # J/(kg K)
-    z: float = 0.75  # m
 
 
 @dataclass(frozen=True)
 class Conduite:
+    z: float = 0.75  # m
     L: float = 5_300  # m
     Di: float = 0.15  # m
     DR: float = 17.0  # Dimension ratio
@@ -40,7 +40,7 @@ class Snow:
 @dataclass(frozen=True)
 class Chauffage:
     eta_centrale_diesel: float = 0.4
-    eta_chaudière: float = 0.82
+    eta_chaudiere: float = 0.82
     PCI: float = 10.72  # KWh/L
     T_eau_out = 1.0  # C
     T_m = 1.5  # C
