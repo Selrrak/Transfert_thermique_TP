@@ -4,37 +4,26 @@ import numpy as np
 import pandas as pd
 from CoolProp.CoolProp import PropsSI
 
+from params import TEMP_RIV_SUMMER, TEMP_RIV_WINTER
 from units import ureg
 
 
 def get_river_temperature(dates):
-    dates = pd.Series(dates)
+    T_mean = (TEMP_RIV_SUMMER + TEMP_RIV_WINTER) / 2
+    T_amplitude = (TEMP_RIV_SUMMER - TEMP_RIV_WINTER) / 2
+    period = 365.25
+    day_of_year = dates.dt.dayofyear.to_numpy()
+    minimum_day = 59  # February 28, non-leap year
 
-    # Reference dates and temperatures
-    reference_dates = pd.to_datetime(
-        [
-            "2024-01-15",
-            "2024-07-15",
-            "2025-01-15",
-            "2025-07-15",
-            "2026-01-15",
-            "2026-07-15",
-            "2027-01-15",
-        ]
+    T_river = T_mean - T_amplitude * np.cos(
+        2 * np.pi * (day_of_year - minimum_day) / period
     )
-    # température de 0.5 degré au plus froid en hiver, et 7 degré l'été
-    reference_temps = np.array([0.5, 7.0, 0.5, 7.0, 0.5, 7.0, 0.5])
 
-    # Convert timestamps to numerical values
-    x = dates.astype("int64").to_numpy()
-    xp = reference_dates.astype("int64").to_numpy()
-
-    # interpolation
-    return np.interp(x, xp, reference_temps)
+    return T_river
 
 
 def get_water_props(T_C, P=101325):
-    T_C = T_C * ureg.degC
+    T_C = ureg.Quantity(T_C, ureg.degC)
     T_K = T_C.to("kelvin")
     Tm = T_K.magnitude
     rho_eau = PropsSI("D", "T", Tm, "P", P, "Water")

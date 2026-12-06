@@ -1,6 +1,9 @@
 from dataclasses import dataclass, field
 
 HOURS_PER_YEAR = 365 * 24
+TEMP_RIV_WINTER = 0.5  # deg C
+TEMP_RIV_SUMMER = 7  # deg C
+WIND_DIRECTIONALITY_TRESHOLD = 0.2  # [-]
 
 
 @dataclass(frozen=True)
